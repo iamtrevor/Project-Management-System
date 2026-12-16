@@ -1,8 +1,11 @@
 import Input from "./Input.jsx";
 import {useRef} from "react";
+import Modal from "./Modal.jsx";
 
 
 export default function NewProject({onAdd}) {
+
+    const modal = useRef();
 
     const titleRef = useRef();
     const descriptionRef = useRef();
@@ -15,6 +18,14 @@ export default function NewProject({onAdd}) {
         const enteredDueDate = dueDateRef.current.value;
 
         //perform validation
+        if(enteredTitle.trim() === '' || enteredDescription.trim() === '' || enteredDueDate.trim() === ''){
+            //show the error modal
+            modal.current.open();
+            return;
+        }
+
+
+
         onAdd({
             title : enteredTitle,
             description : enteredDescription,
@@ -24,6 +35,13 @@ export default function NewProject({onAdd}) {
     }
 
     return (
+        <>
+            <Modal ref={modal} buttonCaption="Close">
+                <h2 className="text-xl font-bold text-stone-500 my-4">Invalid input</h2>
+                <p className="text-stone-400 mb-4">Ooops.. looks like you forgot to input the values</p>
+                <p className="text-stone-400 mb-4">Please make sure you fill in all input fields</p>
+            </Modal>
+
         <div className="w-[35rem] mt-16 ">
             <menu className="flex items-center justify-end gap-4 my-4">
                 <li><button className="text-stone-800 hover:text-stone-950 ">Cancel</button></li>
@@ -39,5 +57,6 @@ export default function NewProject({onAdd}) {
             </div>
 
         </div>
+            </>
     )
 }
